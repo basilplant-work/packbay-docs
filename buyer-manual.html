@@ -1,0 +1,485 @@
+<title>Packbay Cashout — Buyer Manual</title>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .mast-fade { animation: fadeIn .5s ease-out both; }
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  :root {
+    --bg: #0A0C10;
+    --surface: #12151B;
+    --surface-2: #171B22;
+    --line: #262B34;
+    --text: #F2F3F5;
+    --muted: #8A93A3;
+    --muted-2: #5B6270;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code, .mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  code {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0.1em 0.45em;
+    font-size: 0.88em;
+    white-space: nowrap;
+  }
+
+  pre {
+    font-family: var(--font-mono);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-size: 0.92em;
+    line-height: 1.55;
+    margin: 0;
+  }
+  pre code { border: none; background: none; padding: 0; white-space: pre; }
+
+  a { color: var(--text); }
+  a:focus-visible, button:focus-visible, .navlink:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+  }
+
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px 96px;
+  }
+
+  /* ---------- masthead ---------- */
+  .mast {
+    position: relative;
+    padding: 64px 24px 40px;
+    margin: 0 -24px 8px;
+    overflow: hidden;
+    text-align: center;
+  }
+  .mast::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.09) 1px, transparent 1.6px);
+    background-size: 20px 20px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 85%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 85%);
+    pointer-events: none;
+  }
+  .mast::after {
+    content: "";
+    position: absolute;
+    top: -140px; left: 50%; transform: translateX(-50%);
+    width: 520px; height: 320px;
+    background: radial-gradient(closest-side, rgba(255,255,255,0.10), transparent 70%);
+    filter: blur(4px);
+    pointer-events: none;
+  }
+  .eyebrow {
+    position: relative;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .mast h1 {
+    position: relative;
+    font-size: clamp(32px, 6vw, 44px);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin: 14px 0 12px;
+    text-wrap: balance;
+  }
+  .mast p {
+    position: relative;
+    color: var(--muted);
+    max-width: 46ch;
+    margin: 0 auto;
+    font-size: 15.5px;
+  }
+
+  /* ---------- in-page nav ---------- */
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    padding: 28px 0 8px;
+  }
+  .navlink {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 7px 12px;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .navlink:hover {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+  }
+
+  /* ---------- sections ---------- */
+  section { padding: 40px 0; }
+  section + section { border-top: 1px solid var(--line); }
+
+  .sec-eyebrow {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+    margin: 0 0 8px;
+  }
+  h2 {
+    font-size: 22px;
+    letter-spacing: 0.01em;
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+  .dek {
+    color: var(--muted);
+    font-size: 15px;
+    margin: 0 0 24px;
+    max-width: 56ch;
+  }
+
+  .jobs {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 24px;
+  }
+  @media (max-width: 560px) { .jobs { grid-template-columns: 1fr; } }
+  .job {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 18px 20px;
+  }
+  .job .num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted-2);
+    letter-spacing: 0.1em;
+  }
+  .job p { margin: 8px 0 0; font-size: 14.5px; }
+  .job p:first-of-type { margin-top: 8px; }
+
+  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+  ol.steps > li {
+    counter-increment: step;
+    position: relative;
+    padding: 0 0 22px 38px;
+    margin: 0;
+  }
+  ol.steps > li:last-child { padding-bottom: 0; }
+  ol.steps > li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0; top: 1px;
+    width: 24px; height: 24px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  ol.steps > li::after {
+    content: "";
+    position: absolute;
+    left: 11px; top: 26px; bottom: 0;
+    width: 1px;
+    background: var(--line);
+  }
+  ol.steps > li:last-child::after { display: none; }
+  ol.steps strong { display: block; margin-bottom: 4px; }
+  ol.steps p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+  .card {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 16px 20px;
+    margin: 18px 0;
+  }
+  .card .tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+    display: block;
+    margin-bottom: 8px;
+  }
+  .card p { margin: 0; font-size: 14.5px; color: var(--text); }
+  .card p + p { margin-top: 10px; }
+  .card.dont { background: repeating-linear-gradient(135deg, var(--surface) 0 10px, var(--surface-2) 10px 20px); }
+
+  .tbl-wrap { overflow-x: auto; margin: 18px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  td { color: var(--text); }
+  td.muted, td .muted-note { color: var(--muted); font-size: 13px; }
+  tr:last-child td { border-bottom: none; }
+
+  .field {
+    border-left: 2px solid var(--line);
+    padding: 4px 0 4px 16px;
+    margin: 14px 0;
+  }
+  .field .flabel { font-size: 13px; font-weight: 600; }
+  .field .fmeta { font-size: 12px; color: var(--muted-2); font-family: var(--font-mono); margin-left: 8px; }
+  .field .fplaceholder { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
+
+  footer {
+    text-align: center;
+    color: var(--muted-2);
+    font-size: 13px;
+    padding-top: 40px;
+  }
+
+  @media print {
+    body { background: #fff; color: #000; }
+    .mast::before, .mast::after, .nav { display: none; }
+    .card, .job, section { border-color: #ccc; }
+    code { background: #f2f2f2; border-color: #ccc; color: #000; }
+  }
+</style>
+
+<div class="mast mast-fade">
+  <div class="eyebrow">Packbay Cashout</div>
+  <h1>Buyer Manual</h1>
+  <p>How to run the buy list and confirm deals with sellers, in Discord.</p>
+</div>
+
+<nav class="nav">
+  <a class="navlink" href="#buylist">Buy List</a>
+  <a class="navlink" href="#images">Images</a>
+  <a class="navlink" href="#confirm">Confirm a Deal</a>
+  <a class="navlink" href="#other">Other Commands</a>
+  <a class="navlink" href="#status">Deal Status</a>
+  <a class="navlink" href="#reference">Reference</a>
+</nav>
+
+<div class="page">
+
+  <section id="role">
+    <p class="sec-eyebrow">Your role</p>
+    <h2>Two jobs, both in Discord</h2>
+    <p class="dek">Everything below happens in the Packbay Cashout server — no separate login, no external tool.</p>
+    <div class="jobs">
+      <div class="job">
+        <span class="num">01</span>
+        <p><strong>Keep the buy list current.</strong> The Google Sheet Packbay gave you access to — what you're buying, and at what price.</p>
+      </div>
+      <div class="job">
+        <span class="num">02</span>
+        <p><strong>Confirm deals.</strong> When you and a seller agree on products and price in their ticket, run <code>/confirm</code> to put it on record and generate their packing slip.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="buylist">
+    <p class="sec-eyebrow">The buy list</p>
+    <h2>Editing the sheet</h2>
+    <p class="dek">Six columns. Edit it whenever you like — nothing goes live until Packbay publishes it.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Column</th><th>What goes in it</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>active</code></td><td>Checkbox. Only checked rows show up on the public list — uncheck one instead of deleting it if you want to pause an item.</td></tr>
+          <tr><td><code>product</code></td><td>The product name. If there's a minimum quantity, put it in the name — e.g. <em>"Evolving Skies BB (min 5)"</em>. There's no separate column for it.</td></tr>
+          <tr><td><code>price (€)</code></td><td>A euro amount, e.g. <code>95</code> or <code>95.50</code> — or just the word <code>offers</code> if you'd rather take offers than name a price.</td></tr>
+          <tr><td><code>negotiable</code></td><td>Checkbox — adds a "negotiable" note next to the price.</td></tr>
+          <tr><td><code>image link</code></td><td>Optional. A permanent image link — see <a href="#images">Images</a> below.</td></tr>
+          <tr><td><code>notes</code></td><td>Optional. Anything else worth a seller knowing.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <span class="tag">Note</span>
+      <p>The list is euro-only — there's no currency column here. Deals with individual sellers can still be paid in GBP or USD; only the public buy list itself is priced in €.</p>
+      <p>You can't publish the list yourself — that command isn't open to your role. Let Packbay know once you've made changes and they'll run it.</p>
+    </div>
+  </section>
+
+  <section id="images">
+    <p class="sec-eyebrow">Product images</p>
+    <h2>Getting a permanent image link</h2>
+    <p class="dek">Optional — a row with no image is completely fine and won't show any kind of warning. If you do want one, it has to be a link that won't expire.</p>
+
+    <div class="card dont">
+      <span class="tag">Don't</span>
+      <p>Don't drag a screenshot straight into a Discord message and copy that link. Discord's attachment links expire after a while — the picture would quietly break on the live list days later.</p>
+    </div>
+
+    <ol class="steps">
+      <li>
+        <strong>Find a clear photo of the product.</strong>
+        <p>The front of the box is enough — from the game's own product page, a marketplace listing, or your own photo.</p>
+      </li>
+      <li>
+        <strong>Upload it at imgur.com.</strong>
+        <p>No account needed for a single image — just open the site and upload.</p>
+      </li>
+      <li>
+        <strong>Right-click the image itself and copy its address.</strong>
+        <p>Not the page URL from the address bar — right-click the picture and choose "Copy image address" (or "Copy Image Link").</p>
+      </li>
+      <li>
+        <strong>Paste it into the <code>image link</code> column.</strong>
+        <p>It should look like <code>https://i.imgur.com/xxxxx.png</code>. If it starts with <code>imgur.com/gallery/…</code> instead, you copied the page, not the picture — go back and right-click the image again.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="confirm">
+    <p class="sec-eyebrow">The main workflow</p>
+    <h2>Confirming a deal</h2>
+    <p class="dek">Run this inside the seller's own ticket channel — a private channel like <code>eu-a3f9</code> — once you've agreed on what's being bought and for how much.</p>
+
+    <ol class="steps">
+      <li>
+        <strong>Type <code>/confirm</code> and pick a currency.</strong>
+        <p>EUR, GBP, or USD — whichever the deal is actually in.</p>
+      </li>
+      <li>
+        <strong>Fill in the form that opens.</strong>
+        <p>Four fields, in order:</p>
+        <div class="field">
+          <span class="flabel">Payment method</span><span class="fmeta">short text</span>
+          <div class="fplaceholder">e.g. "Bank transfer"</div>
+        </div>
+        <div class="field">
+          <span class="flabel">Payment terms</span><span class="fmeta">short text</span>
+          <div class="fplaceholder">e.g. "50% up front / 50% on completion"</div>
+        </div>
+        <div class="field">
+          <span class="flabel">Items — one per line</span><span class="fmeta">product, quantity, price</span>
+          <pre><code>Evolving Skies 3 95
+Obsidian Flames 2 80.50</code></pre>
+          <div class="fplaceholder">Use a period for cents, not a comma — <code>80.50</code>, not <code>80,50</code>. Up to 40 lines.</div>
+        </div>
+        <div class="field">
+          <span class="flabel">Notes</span><span class="fmeta">optional</span>
+          <div class="fplaceholder">Anything else worth recording.</div>
+        </div>
+      </li>
+      <li>
+        <strong>Check the preview, then confirm.</strong>
+        <p>Only you can see it. Press <strong>Confirm deal</strong> to record it, or <strong>Cancel</strong> to back out — nothing is saved until you confirm.</p>
+      </li>
+      <li>
+        <strong>Packbay posts the deal and a packing slip.</strong>
+        <p>A confirmation goes into the ticket for the seller, with a PDF packing slip attached. Tell them to print it and put it in the box — it's how the delivery gets matched to this deal on arrival. For UK/EU sell deals, the correct ship-to address is included automatically.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="other">
+    <p class="sec-eyebrow">Beyond confirm</p>
+    <h2>Other things you can do</h2>
+    <p class="dek">All available to you, same as <code>/confirm</code>.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>/deal view id:</code></td><td>Look up a deal you or the operator already recorded.</td></tr>
+          <tr><td><code>/deal slip id:</code></td><td>Re-generate the PDF packing slip — handy if a seller lost it.</td></tr>
+          <tr><td><code>/deal sync</code></td><td>Force a check of the Deals sheet's status column right now, instead of waiting for the automatic check.</td></tr>
+          <tr><td><code>/close</code></td><td>Close a ticket once it's done — asks you why (deal completed, no stock, etc.) before closing.</td></tr>
+          <tr><td><code>/reopen</code></td><td>Reopen a ticket you closed by mistake.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <span class="tag">Note</span>
+      <p>You'll automatically get access to every <strong>Sell in UK</strong> and <strong>Sell in EU</strong> ticket a seller opens. Business-inquiry tickets are a separate category and stay staff-only.</p>
+    </div>
+  </section>
+
+  <section id="status">
+    <p class="sec-eyebrow">After confirming</p>
+    <h2>Keeping deal status accurate</h2>
+    <p class="dek">The Deals sheet has one column you edit by hand — everything else fills in on its own from <code>/confirm</code>.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Status</th><th>Means</th></tr></thead>
+        <tbody>
+          <tr><td><code>confirmed</code></td><td>Just recorded — nothing's happened yet.</td></tr>
+          <tr><td><code>deposit_paid</code></td><td>First payment sent.</td></tr>
+          <tr><td><code>shipped</code></td><td>Seller has sent the boxes.</td></tr>
+          <tr><td><code>completed</code></td><td>Fully paid and received.</td></tr>
+          <tr><td><code>cancelled</code></td><td>Didn't go through.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <span class="tag">Note</span>
+      <p>Only edit the <code>status</code> column — the rest is Packbay's. Mark something <code>completed</code> only once it's genuinely done; this is the record Packbay uses to track how deals are progressing, so keep it accurate. Changes are picked up automatically within half an hour, or immediately with <code>/deal sync</code>.</p>
+    </div>
+  </section>
+
+  <section id="reference">
+    <p class="sec-eyebrow">Everything at a glance</p>
+    <h2>Command reference</h2>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Command</th><th>What it does</th><th>Run it</th></tr></thead>
+        <tbody>
+          <tr><td><code>/confirm</code></td><td>Record a new deal</td><td>In the ticket</td></tr>
+          <tr><td><code>/deal view id:</code></td><td>Look up a deal</td><td>Any channel</td></tr>
+          <tr><td><code>/deal slip id:</code></td><td>Re-print the packing slip</td><td>Any channel</td></tr>
+          <tr><td><code>/deal sync</code></td><td>Check the Deals sheet status now</td><td>Any channel</td></tr>
+          <tr><td><code>/close</code></td><td>Close a finished ticket</td><td>In the ticket</td></tr>
+          <tr><td><code>/reopen</code></td><td>Undo a close</td><td>In the ticket</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>Questions on any of this — ask right in the ticket, or message Packbay directly.</footer>
+
+</div>
